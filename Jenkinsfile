@@ -17,9 +17,7 @@ pipeline {
         stage('2. Python Code Validation') {
             steps {
                 bat '''
-                    python --version
-                    python -m py_compile app.py
-                    python -c "import app; assert app.add(10, 5) == 15; assert app.subtract(10, 5) == 5; assert app.multiply(10, 5) == 50; print('Python code validation passed!')"
+                    docker run --rm -v "%WORKSPACE%:/app" -w /app python:3.11-slim sh -c "python --version && python -m py_compile app.py && python -c 'import app; assert app.add(10, 5) == 15; assert app.subtract(10, 5) == 5; assert app.multiply(10, 5) == 50; print(15, 5, 50)'"
                 '''
             }
         }
