@@ -39,7 +39,7 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     bat '''
-                        echo %DOCKER_PASS% | docker login -u %DOCKER_USER% --password-stdin
+                        echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin
                         docker push %DOCKER_IMAGE%:%BUILD_NUMBER%
                         docker push %DOCKER_IMAGE%:latest
                     '''
