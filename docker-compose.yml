@@ -1,0 +1,20 @@
+services:
+  web:
+    build: .
+    image: cyberfreek/git-python-app:compose
+    container_name: cyberfreek-web-app
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_USER=cyberfreek
+      - APP_ENV=production
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: cyberfreek-redis-cache
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
