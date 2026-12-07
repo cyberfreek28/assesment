@@ -50,8 +50,7 @@ pipeline {
         stage('5. Application Deployment') {
             steps {
                 bat '''
-                    docker stop %CONTAINER_NAME% 2>nul || exit /b 0
-                    docker rm %CONTAINER_NAME% 2>nul || exit /b 0
+                    docker rm -f %CONTAINER_NAME% 2>nul
                     docker run -d --name %CONTAINER_NAME% -p 8085:8080 -e APP_USER=cyberfreek -e APP_ENV=jenkins-prod %DOCKER_IMAGE%:%BUILD_NUMBER%
                 '''
             }
@@ -60,8 +59,9 @@ pipeline {
         stage('6. Build Verification') {
             steps {
                 bat '''
-                    ping -n 4 127.0.0.1 > nul
+                    ping -n 5 127.0.0.1 > nul
                     docker ps --filter "name=%CONTAINER_NAME%"
+                    docker logs %CONTAINER_NAME%
                     curl.exe -f http://localhost:8085
                 '''
             }
